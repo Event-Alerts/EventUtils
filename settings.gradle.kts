@@ -7,7 +7,7 @@ pluginManagement { repositories {
 } }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.9.6"
+    id("dev.kikugie.stonecutter") version "0.10"
     id("dev.kikugie.loom-back-compat") version "0.3"
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
