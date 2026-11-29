@@ -185,6 +185,12 @@ public class EventBuilder extends ScreenWithParent<FlowLayout> {
 
             // Required fields
             if (description.isBlank()) missingRequiredFields.add("description");
+
+            // Custom COMMUNITY requires premium
+            if (type == EAEvent.Type.COMMUNITY && player.getEffectiveSubscriptionTier() == null) {
+                error("premium_required", translatable("eventutils.event_builder.error.premium_required.custom_community"));
+                return false;
+            }
         } else {
             // Builder
 
@@ -203,12 +209,6 @@ public class EventBuilder extends ScreenWithParent<FlowLayout> {
             // Check if duration is more than 1 day
             if (duration.toDays() > 1) {
                 error("time_too_long", time);
-                return false;
-            }
-
-            // Custom COMMUNITY required premium
-            if (type == EAEvent.Type.COMMUNITY && player.getEffectiveSubscriptionTier() == null) {
-                error("premium_required", translatable("eventutils.event_builder.error.premium_required.custom_community"));
                 return false;
             }
         }
