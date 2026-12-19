@@ -3,7 +3,7 @@ mod.id = "eventutils"
 mod.name = "EventUtils"
 mod.group = "cc.aabss"
 
-loomx.loom_version = "1.19-SNAPSHOT"
+loomx.loom_version = "1.20-SNAPSHOT"
 loomx.loom_remap_plugin = "fabric-loom"
 
 deps.loader = "0.19.0"
@@ -17,7 +17,7 @@ library.slf4j = "2.0.20"
 library.sdk = "5bb5854"
 library.okaeri_configs = "acd026c"
 library.discord_ipc = "0.11.3"
-library.faststats = "0.32.2"
+library.faststats = "0.33.1"
 
 
 ["26.2"]

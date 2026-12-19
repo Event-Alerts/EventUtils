@@ -7,7 +7,7 @@ import com.google.gson.JsonObject;
 import dev.faststats.ErrorTracker;
 import dev.faststats.data.Metric;
 import dev.faststats.data.SourceId;
-import dev.faststats.fabric.FabricContext;
+import dev.faststats.fabric.FastStatsFabric;
 import eu.okaeri.configs.OkaeriConfig;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,7 +27,8 @@ public class Stats {
     @NotNull public final AtomicInteger eventsPosted = new AtomicInteger();
 
     public Stats(@NotNull EventUtils mod) {
-        new FabricContext.Factory(BuildProperties.MOD_ID, "5de470ff674a5d47edfd04ad3f99e230")
+        FastStatsFabric.builder(BuildProperties.MOD_ID)
+                .token("5de470ff674a5d47edfd04ad3f99e230")
                 .errorTrackerService(ERROR_TRACKER)
                 .metrics(factory -> {
                     // FLUSH
@@ -57,7 +58,7 @@ public class Stats {
 
                     return factory.create();
                 })
-                .create();
+                .build();
     }
 
     @NotNull
