@@ -21,6 +21,7 @@ public class CommandRegister {
         final LiteralCommandNode<FabricClientCommandSource> priority = new PriorityCmd(mod).build();
         final LiteralCommandNode<FabricClientCommandSource> priorityTop = new PriorityTopCmd(mod).build();
         final LiteralCommandNode<FabricClientCommandSource> countName = new CountNameCmd(mod).build();
+        final LiteralCommandNode<FabricClientCommandSource> group = new GroupCmd(mod).build();
 
         // Root
         final LiteralCommandNode<FabricClientCommandSource> main = ClientCommandManager
@@ -40,5 +41,6 @@ public class CommandRegister {
         main.addChild(priority);
         main.addChild(priorityTop);
         main.addChild(countName);
+        main.addChild(group);
     }
 }
