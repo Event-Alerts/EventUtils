@@ -40,7 +40,7 @@ public class GroupCmd extends EUCommand {
                                         })))
                         .then(ClientCommandManager.literal("remove")
                                 .then(ClientCommandManager.argument("username", StringArgumentType.word())
-                                        .suggests(this::suggestGroupMembersAndOnline)
+                                        .suggests(this::suggestGroupMembers)
                                         .executes(context -> {
                                             modify(context, false);
                                             return 0;
@@ -95,12 +95,11 @@ public class GroupCmd extends EUCommand {
     }
 
     @NotNull
-    private CompletableFuture<Suggestions> suggestGroupMembersAndOnline(@NotNull CommandContext<FabricClientCommandSource> context, @NotNull SuggestionsBuilder builder) {
+    private CompletableFuture<Suggestions> suggestGroupMembers(@NotNull CommandContext<FabricClientCommandSource> context, @NotNull SuggestionsBuilder builder) {
         final String groupName;
         try {
             groupName = StringArgumentType.getString(context, "group");
         } catch (final Exception e) {
-            suggestOnline(builder);
             return builder.buildFuture();
         }
         final Group group = mod.config.groups.getByName(groupName);
@@ -110,7 +109,6 @@ public class GroupCmd extends EUCommand {
                 if (player.startsWith(remaining)) builder.suggest(player);
             }
         }
-        suggestOnline(builder);
         return builder.buildFuture();
     }
 
